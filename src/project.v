@@ -24,14 +24,21 @@ module tt_um_cguofan_timer16 (
     reg [15:0] top_shadow, top_active;
     reg [15:0] duty_shadow, duty_active;
     reg [15:0] count, snapshot;
-    reg pending;
+    reg pending, pwm_level;
     wire command = write_pulse && (addr_sync == 4'h6);
     wire apply_cmd = command && data_sync[0];
     wire clear_cmd = command && data_sync[1];
     wire clear_irq = command && data_sync[3];
     wire running = ena && control[0];
-    wire pwm = running && control[1] &&
-               (control[3] || (count < duty_active));
+    // Register the comparator result so counter-bit carry propagation
+    // cannot generate narrow PWM pulses on the physical output.
+    wire [3:0] next_control = (write_pulse && addr_sync == 0) ?
+                              data_sync[3:0] : control;
+    wire [15:0] next_count = (apply_cmd || clear_cmd) ? 16'd0 :
+        ((control[0] && divider == div_active) ?
+        ((count == top_active) ? 16'd0 : count + 16'd1) : count);
+    wire [15:0] next_duty = apply_cmd ? duty_shadow : duty_active;
+    wire pwm = ena && pwm_level;
     assign uio_oe = 8'he0;
     assign uio_out = {running, (ena && control[2] && pending), pwm, 5'b0};
     wire _unused = &{1'b0, uio_in[7:5], data_sync[7:4]};
@@ -56,8 +63,10 @@ module tt_um_cguofan_timer16 (
             div_shadow <= 0; div_active <= 0; divider <= 0;
             top_shadow <= 16'd255; top_active <= 16'd255;
             duty_shadow <= 16'd128; duty_active <= 16'd128;
-            count <= 0; snapshot <= 0; pending <= 0;
+            count <= 0; snapshot <= 0; pending <= 0; pwm_level <= 0;
         end else if (ena) begin
+            pwm_level <= next_control[0] && next_control[1] &&
+                         (next_control[3] || (next_count < next_duty));
             if (write_pulse) begin
                 case (addr_sync)
                     4'h0: control <= data_sync[3:0];
