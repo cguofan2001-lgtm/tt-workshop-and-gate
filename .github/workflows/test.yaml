@@ -11,6 +11,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r test/requirements.txt
+      - name: Check Wokwi core matches manufacturing RTL
+        run: python scripts/sync_wokwi.py --check
       - name: Run public-pin functional tests
         working-directory: test
         run: |
