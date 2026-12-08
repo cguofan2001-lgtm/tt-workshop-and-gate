@@ -1,41 +1,38 @@
-# Tiny Tapeout project information (Wokwi project)
+# Final manufacturing source is Verilog; Wokwi is a demonstration harness.
 project:
-  wokwi_id: "482812490247120897"
-  title: "4-bit Binary Counter"
+  title: "16-bit Timer and PWM"
   author: "Chen Guofan"
   discord: ""
-  description: "4-bit up-counter with clock and active-low reset; OUT0-OUT3 show the binary count"
-  language: "Wokwi"
-  clock_hz: 10000
+  description: "Programmable 16-bit timer with prescaler, PWM, coherent snapshot and interrupt flag"
+  language: "Verilog"
+  clock_hz: 1000000
   tiles: "1x1"
-
-# Leave unused pins blank. CLK and RST_N are dedicated control pins.
+  top_module: "tt_um_cguofan_timer16"
+  source_files:
+    - "project.v"
 pinout:
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
-
-  uo[0]: "Q0"
-  uo[1]: "Q1"
-  uo[2]: "Q2"
-  uo[3]: "Q3"
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
-
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
-
+  ui[0]: "WDATA0"
+  ui[1]: "WDATA1"
+  ui[2]: "WDATA2"
+  ui[3]: "WDATA3"
+  ui[4]: "WDATA4"
+  ui[5]: "WDATA5"
+  ui[6]: "WDATA6"
+  ui[7]: "WDATA7"
+  uo[0]: "RDATA0"
+  uo[1]: "RDATA1"
+  uo[2]: "RDATA2"
+  uo[3]: "RDATA3"
+  uo[4]: "RDATA4"
+  uo[5]: "RDATA5"
+  uo[6]: "RDATA6"
+  uo[7]: "RDATA7"
+  uio[0]: "ADDR0 (input)"
+  uio[1]: "ADDR1 (input)"
+  uio[2]: "ADDR2 (input)"
+  uio[3]: "ADDR3 (input)"
+  uio[4]: "WR (input)"
+  uio[5]: "PWM (output)"
+  uio[6]: "IRQ (output)"
+  uio[7]: "RUNNING (output)"
 yaml_version: 6

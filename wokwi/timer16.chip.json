@@ -1,0 +1,33 @@
+{
+  "name": "timer16",
+  "author": "Chen Guofan",
+  "pins": [
+    "CLK",
+    "RST_N",
+    "WR",
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "D0",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "R0",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "PWM",
+    "IRQ",
+    "RUN"
+  ],
+  "controls": []
+}

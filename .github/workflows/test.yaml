@@ -1,0 +1,27 @@
+name: test
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install simulator
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -r test/requirements.txt
+      - name: Check Wokwi core matches manufacturing RTL
+        run: python scripts/sync_wokwi.py --check
+      - name: Run public-pin functional tests
+        working-directory: test
+        run: |
+          make
+          python -m cocotb_tools.check_results results.xml
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: timer-test-results
+          path: |
+            test/results.xml
+            test/tb.fst

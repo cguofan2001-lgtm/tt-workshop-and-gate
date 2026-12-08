@@ -1,39 +1,37 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/wokwi_test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# 16-bit Programmable Timer and PWM
 
-# Tiny Tapeout Wokwi Project Template
+Single-clock GF180 Tiny Tapeout project by Chen Guofan. The manufacturing
+source is `src/project.v`; the Wokwi custom chip uses that same module and
+a scalar-pin adapter. The original four-bit Wokwi project is the starting
+point, not the manufacturing source for this revision.
 
-- [Read the documentation for project](docs/info.md)
+See [the register map and host protocol](docs/info.md).
 
-## What is Tiny Tapeout?
+Features: 16-bit period, 8-bit prescaler, programmable PWM (including 0%
+and 100%), pause/resume, atomic parameter apply with phase restart,
+sticky terminal-count flag with mask, and coherent count snapshot.
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+Tests exercise public pins only and run against both RTL and the generated
+post-layout netlist. `test/test.py` covers reset, register readback, atomic
+apply, WR edge detection, pause/enable, random PWM parameters, maximum
+prescaler, interrupt behavior, and the full 16-bit rollover.
 
-To learn more and get started, visit https://tinytapeout.com.
+No source change itself updates the submitted fabrication revision.
 
-## Wokwi Projects
+## Run tests
 
-Edit the [info.yaml](info.yaml) and change the `wokwi_id` to the ID of your Wokwi project. You can find the ID in the URL of your project, it's the big number after `wokwi.com/projects/`.
+Install Icarus Verilog and the packages in `test/requirements.txt`, then:
 
-The GitHub action will automatically fetch the digital netlist from Wokwi and build the ASIC files.
+```
+cd test
+make
+python -m cocotb_tools.check_results results.xml
+```
 
-## Enable GitHub actions to build the results page
+## Wokwi demonstration
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+https://wokwi.com/projects/482812490247120897
 
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+Use the DATA switches, ADDR switches, and WRITE button. Configure while
+paused, APPLY, then set CTRL=7 to enable counting, PWM and IRQ. The output
+LEDs show register readback and the dedicated PWM/IRQ/RUNNING signals.
