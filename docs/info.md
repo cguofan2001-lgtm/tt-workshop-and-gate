@@ -7,7 +7,8 @@ clock cycles. No input is used as a secondary clock.
 
 The prescaler divides by `DIV+1`. The counter visits 0 through `TOP`, so
 the PWM frequency is `f_clk / ((DIV+1)*(TOP+1))`. With PWM enabled, it is
-high while `COUNT < DUTY`. DUTY=0 gives 0%; DUTY>TOP gives 100%.
+high while `COUNT < DUTY`. The comparison is registered to avoid carry
+propagation glitches at the output. DUTY=0 gives 0%; DUTY>TOP gives 100%.
 CTRL.FULL gives 100% even when TOP=65535. PWM is forced low when stopped
 or deselected. A terminal count sets PENDING; the IRQ mask controls its
 output, not the stored flag. A new terminal event wins over IRQ clear.
